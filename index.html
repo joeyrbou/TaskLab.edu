@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudySphere</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <section class="auth-shell" id="authShell">
+    <div class="auth-card">
+      <div class="brand auth-brand">
+        <img src="student-logo.png" alt="StudySphere logo" class="brand-logo">
+        <div>
+          <p class="eyebrow">Student success hub</p>
+          <h1>StudySphere</h1>
+        </div>
+      </div>
+
+      <p class="section-tag">Sign up or log in</p>
+      <h2 class="auth-title">Your work stays saved to your account on this device.</h2>
+      <p class="hero-text">
+        Create an email account to save homework, projects, notes, and community activity. Google sign-in needs live hosting and Google setup, so it is listed here as a future option.
+      </p>
+
+      <div class="auth-toggle" role="group" aria-label="Authentication mode">
+        <button class="chip active" data-auth-mode="signup" type="button">Sign up</button>
+        <button class="chip" data-auth-mode="login" type="button">Log in</button>
+      </div>
+
+      <form id="authForm" class="stack-form">
+        <div class="field-row">
+          <label>
+            Full name
+            <input id="authName" name="name" type="text" placeholder="Jordan Lee">
+          </label>
+          <label>
+            Email
+            <input id="authEmail" name="email" type="email" placeholder="student@example.com" required>
+          </label>
+        </div>
+        <label>
+          Password
+          <input id="authPassword" name="password" type="password" placeholder="Create a password" required>
+        </label>
+        <button id="authSubmit" class="primary-button" type="submit">Create account</button>
+        <button id="googlePlaceholderBtn" class="ghost-button" type="button">Google sign-in coming later</button>
+      </form>
+
+      <p id="authMessage" class="support-text"></p>
+    </div>
+  </section>
+
+  <div class="page-shell app-hidden" id="appShell">
+    <header class="hero">
+      <nav class="topbar">
+        <div class="brand">
+          <img src="student-logo.png" alt="StudySphere logo" class="brand-logo">
+          <div>
+            <p class="eyebrow">Student success hub</p>
+            <h1>StudySphere</h1>
+          </div>
+        </div>
+        <div class="session-actions">
+          <p id="activeUserLabel" class="support-text"></p>
+          <button id="clearDataBtn" class="ghost-button" type="button">Reset my data</button>
+          <button id="logoutBtn" class="ghost-button" type="button">Log out</button>
+        </div>
+      </nav>
+
+      <section class="hero-grid">
+        <div class="hero-copy">
+          <p class="section-tag">Study, organize, and share</p>
+          <h2>One place for homework, focus sessions, and student projects.</h2>
+          <p class="hero-text">
+            Keep track of every assignment, plan smarter study blocks, and post projects so classmates can learn from each other.
+          </p>
+          <div class="hero-actions">
+            <a href="#homework" class="primary-button">Track homework</a>
+            <a href="#projects" class="secondary-button">Share a project</a>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <p class="mini-label">Today at a glance</p>
+          <div class="hero-stat-grid">
+            <article>
+              <span id="dueTodayCount">0</span>
+              <p>Due today</p>
+            </article>
+            <article>
+              <span id="upcomingCount">0</span>
+              <p>Upcoming tasks</p>
+            </article>
+            <article>
+              <span id="projectsCount">0</span>
+              <p>Projects shared</p>
+            </article>
+            <article>
+              <span id="streakCount">0</span>
+              <p>Tasks done</p>
+            </article>
+            <article>
+              <span id="communityCount">0</span>
+              <p>Community posts</p>
+            </article>
+            <article>
+              <span id="groupCount">0</span>
+              <p>Study groups</p>
+            </article>
+          </div>
+          <div class="focus-pulse">
+            <p class="mini-label">Focus timer</p>
+            <strong id="timerReadout">25:00</strong>
+            <button id="startFocusBtn" class="primary-button" type="button">Start 25-minute sprint</button>
+          </div>
+        </aside>
+      </section>
+    </header>
+
+    <main class="content-grid">
+      <section class="panel" id="homework">
+        <div class="panel-heading">
+          <div>
+            <p class="section-tag">Homework list</p>
+            <h3>Stay ahead of every assignment</h3>
+          </div>
+          <span class="pill" id="completionBadge">0 completed</span>
+        </div>
+
+        <form id="homeworkForm" class="stack-form">
+          <div class="field-row">
+            <label>
+              Assignment
+              <input id="hwTitle" name="title" type="text" placeholder="Biology chapter notes" required>
+            </label>
+            <label>
+              Subject
+              <input id="hwSubject" name="subject" type="text" placeholder="Biology" required>
+            </label>
+          </div>
+          <div class="field-row">
+            <label>
+              Due date
+              <input id="hwDueDate" name="dueDate" type="date" required>
+            </label>
+            <label>
+              Priority
+              <select id="hwPriority" name="priority">
+                <option value="High">High</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Low">Low</option>
+              </select>
+            </label>
+          </div>
+          <label>
+            Notes
+            <textarea id="hwNotes" name="notes" rows="3" placeholder="What do you need to finish?"></textarea>
+          </label>
+          <button class="primary-button" type="submit">Add homework</button>
+        </form>
+
+        <div class="toolbar">
+          <div class="filter-group" role="group" aria-label="Homework filters">
+            <button class="chip active" data-filter="all" type="button">All</button>
+            <button class="chip" data-filter="open" type="button">Open</button>
+            <button class="chip" data-filter="completed" type="button">Completed</button>
+          </div>
+          <p id="homeworkSummary" class="support-text">No homework yet.</p>
+        </div>
+
+        <div id="homeworkList" class="card-list" aria-live="polite"></div>
+      </section>
+
+      <section class="panel" id="study-tools">
+        <div class="panel-heading">
+          <div>
+            <p class="section-tag">Study tools</p>
+            <h3>Build a better routine</h3>
+          </div>
+        </div>
+
+        <div class="study-grid">
+          <article class="study-card accent-card">
+            <p class="mini-label">Daily goal</p>
+            <h4 id="studyGoalText">Finish 2 focused study blocks and review one hard subject.</h4>
+            <button id="refreshTipBtn" class="ghost-button" type="button">New study tip</button>
+          </article>
+
+          <article class="study-card">
+            <p class="mini-label">Study checklist</p>
+            <ul id="studyChecklist" class="checklist"></ul>
+          </article>
+
+          <article class="study-card">
+            <p class="mini-label">Ask for help</p>
+            <form id="helpForm" class="stack-form compact-form">
+              <label>
+                Question
+                <input id="helpTitle" name="title" type="text" placeholder="Need help with factoring" required>
+              </label>
+              <label>
+                Details
+                <textarea id="helpDetails" name="details" rows="3" placeholder="Explain what is confusing you"></textarea>
+              </label>
+              <button class="secondary-button" type="submit">Post question</button>
+            </form>
+            <div id="helpList" class="mini-feed"></div>
+          </article>
+
+          <article class="study-card">
+            <p class="mini-label">Quick notes</p>
+            <form id="notesForm" class="stack-form compact-form">
+              <label>
+                Save a study note
+                <textarea id="studyNoteText" name="note" rows="4" placeholder="Write reminders, formulas, or key ideas here." required></textarea>
+              </label>
+              <button class="secondary-button" type="submit">Save note</button>
+            </form>
+            <div id="notesList" class="mini-feed"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel" id="planner">
+        <div class="panel-heading">
+          <div>
+            <p class="section-tag">Planner</p>
+            <h3>Build your week</h3>
+          </div>
+          <span class="pill" id="plannerCount">0 plans</span>
+        </div>
+
+        <form id="plannerForm" class="stack-form">
+          <div class="field-row">
+            <label>
+              Day
+              <select id="plannerDay" name="day">
+                <option>Monday</option>
+                <option>Tuesday</option>
+                <option>Wednesday</option>
+                <option>Thursday</option>
+                <option>Friday</option>
+                <option>Saturday</option>
+                <option>Sunday</option>
+              </select>
+            </label>
+            <label>
+              Study block
+              <input id="plannerTime" name="time" type="text" placeholder="4:00 PM - 5:00 PM" required>
+            </label>
+          </div>
+          <label>
+            Plan
+            <input id="plannerTask" name="task" type="text" placeholder="Review chemistry notes and quiz yourself" required>
+          </label>
+          <button class="primary-button" type="submit">Add study plan</button>
+        </form>
+
+        <div id="plannerList" class="card-list" aria-live="polite"></div>
+      </section>
+
+      <section class="panel" id="community-board">
+        <div class="panel-heading">
+          <div>
+            <p class="section-tag">Community board</p>
+            <h3>Share finished work and climb the leaderboard</h3>
+          </div>
+          <span class="pill" id="leaderboardTop">Top student</span>
+        </div>
+
+        <form id="communityForm" class="stack-form">
+          <div class="field-row three-up">
+            <label>
+              Student name
+              <input id="communityName" name="name" type="text" placeholder="Jordan" required>
+            </label>
+            <label>
+              Project title
+              <input id="communityProject" name="project" type="text" placeholder="Robotics Arm" required>
+            </label>
+            <label>
+              Category
+              <input id="communityCategory" name="category" type="text" placeholder="Engineering" required>
+            </label>
+          </div>
+          <label>
+            What did you make?
+            <textarea id="communityDescription" name="description" rows="4" placeholder="Describe the project, what you learned, and what you are proud of." required></textarea>
+          </label>
+          <div class="field-row">
+            <label>
+              Resource link
+              <input id="communityLink" name="link" type="url" placeholder="https://example.com">
+            </label>
+            <label>
+              Score earned
+              <select id="communityPoints" name="points">
+                <option value="5">5 points</option>
+                <option value="10" selected>10 points</option>
+                <option value="15">15 points</option>
+              </select>
+            </label>
+          </div>
+          <button class="primary-button" type="submit">Post to community board</button>
+        </form>
+
+        <div class="community-layout">
+          <div id="communityList" class="card-list" aria-live="polite"></div>
+          <aside class="leaderboard-panel">
+            <p class="mini-label">Leaderboard</p>
+            <div id="leaderboardList" class="leaderboard-list"></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="panel full-width" id="tables">
+        <div class="panel-heading">
+          <div>
+            <p class="section-tag">Tables</p>
+            <h3>Join a table with your mic and chat there too</h3>
+          </div>
+          <span class="pill" id="tablesStatus">Mic not connected</span>
+        </div>
+
+        <p class="support-text" id="tablesHelpText">
+          Each table asks for microphone access before you join. Every table has its own saved chat box.
+        </p>
+
+        <div id="tablesGrid" class="tables-grid" aria-live="polite"></div>
+      </section>
+
+      <section class="panel" id="resources">
+        <div class="panel-heading">
+          <div>
+            <p class="section-tag">Resources</p>
+            <h3>Helpful links for students</h3>
+          </div>
+        </div>
+        <div id="resourceList" class="project-grid"></div>
+      </section>
+
+      <section class="panel" id="extras">
+        <div class="panel-heading">
+          <div>
+            <p class="section-tag">More tools</p>
+            <h3>Extra features for students</h3>
+          </div>
+        </div>
+
+        <div class="study-grid">
+          <article class="study-card">
+            <p class="mini-label">Class goals</p>
+            <form id="goalForm" class="stack-form compact-form">
+              <label>
+                Add a goal
+                <input id="goalText" name="goal" type="text" placeholder="Raise my biology quiz score" required>
+              </label>
+              <button class="secondary-button" type="submit">Save goal</button>
+            </form>
+            <div id="goalList" class="mini-feed"></div>
+          </article>
+
+          <article class="study-card">
+            <p class="mini-label">Announcements</p>
+            <form id="announcementForm" class="stack-form compact-form">
+              <label>
+                Post announcement
+                <input id="announcementText" name="announcement" type="text" placeholder="Math test on Friday" required>
+              </label>
+              <button class="secondary-button" type="submit">Add announcement</button>
+            </form>
+            <div id="announcementList" class="mini-feed"></div>
+          </article>
+
+          <article class="study-card">
+            <p class="mini-label">Study groups</p>
+            <form id="groupForm" class="stack-form compact-form">
+              <label>
+                Group name
+                <input id="groupName" name="name" type="text" placeholder="Science Champs" required>
+              </label>
+              <label>
+                Subject
+                <input id="groupSubject" name="subject" type="text" placeholder="Chemistry" required>
+              </label>
+              <button class="secondary-button" type="submit">Create group</button>
+            </form>
+            <div id="groupList" class="mini-feed"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel full-width app-hidden" id="adminPanel">
+        <div class="panel-heading">
+          <div>
+            <p class="section-tag">Admin dashboard</p>
+            <h3>Manage student accounts and saved data</h3>
+          </div>
+          <span class="pill" id="adminBadge">Admin tools</span>
+        </div>
+
+        <div class="admin-stats">
+          <article class="study-card">
+            <p class="mini-label">Users</p>
+            <h4 id="adminUserCount">0</h4>
+          </article>
+          <article class="study-card">
+            <p class="mini-label">Admins</p>
+            <h4 id="adminAdminCount">0</h4>
+          </article>
+          <article class="study-card">
+            <p class="mini-label">Audit entries</p>
+            <h4 id="adminAuditCount">0</h4>
+          </article>
+          <article class="study-card">
+            <p class="mini-label">Selected user</p>
+            <h4 id="adminSelectedLabel">None</h4>
+          </article>
+        </div>
+
+        <div class="admin-grid">
+          <article class="study-card">
+            <p class="mini-label">User directory</p>
+            <div id="adminUserDirectory" class="mini-feed"></div>
+          </article>
+
+          <article class="study-card">
+            <p class="mini-label">Profile editor</p>
+            <form id="adminProfileForm" class="stack-form compact-form">
+              <label>
+                Name
+                <input id="adminUserName" name="name" type="text" placeholder="Student name">
+              </label>
+              <label>
+                Email
+                <input id="adminUserEmail" name="email" type="email" placeholder="student@example.com">
+              </label>
+              <label>
+                Role
+                <select id="adminUserRole" name="role">
+                  <option value="student">Student</option>
+                  <option value="admin">Admin</option>
+                </select>
+              </label>
+              <button class="primary-button" type="submit">Save profile</button>
+            </form>
+            <p id="adminProfileMessage" class="support-text"></p>
+          </article>
+
+          <article class="study-card admin-wide-card">
+            <p class="mini-label">Data editor</p>
+            <div class="field-row">
+              <label>
+                Data section
+                <select id="adminDataSection" name="section">
+                  <option value="fullProfile">Full profile data</option>
+                  <option value="homework">Homework</option>
+                  <option value="projects">Projects</option>
+                  <option value="helpPosts">Help posts</option>
+                  <option value="notes">Notes</option>
+                  <option value="planner">Planner</option>
+                  <option value="communityPosts">Community posts</option>
+                  <option value="goals">Goals</option>
+                  <option value="announcements">Announcements</option>
+                  <option value="groups">Groups</option>
+                </select>
+              </label>
+              <button id="adminLoadSectionBtn" class="ghost-button" type="button">Load section</button>
+            </div>
+            <label>
+              JSON editor
+              <textarea id="adminDataEditor" rows="14" placeholder="Select a student to load their saved data."></textarea>
+            </label>
+            <div class="task-actions">
+              <button id="adminSaveDataBtn" class="primary-button" type="button">Save data</button>
+              <button id="adminResetUserBtn" class="ghost-button" type="button">Reset user data</button>
+              <button id="adminRestoreDemoBtn" class="ghost-button" type="button">Restore demo data</button>
+            </div>
+            <p id="adminDataMessage" class="support-text"></p>
+          </article>
+
+          <article class="study-card">
+            <p class="mini-label">Broadcast tools</p>
+            <form id="adminAnnouncementForm" class="stack-form compact-form">
+              <label>
+                Announcement for every student
+                <input id="adminAnnouncementText" name="announcement" type="text" placeholder="Assembly starts at 1:00 PM" required>
+              </label>
+              <button class="secondary-button" type="submit">Send to all users</button>
+            </form>
+            <button id="adminRefreshBtn" class="ghost-button" type="button">Refresh admin data</button>
+            <p id="adminBroadcastMessage" class="support-text"></p>
+          </article>
+
+          <article class="study-card">
+            <p class="mini-label">Audit history</p>
+            <div id="adminAuditLog" class="mini-feed"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel full-width" id="projects">
+        <div class="panel-heading">
+          <div>
+            <p class="section-tag">Project sharing</p>
+            <h3>Show classmates what you're building</h3>
+          </div>
+          <span class="pill">Community board</span>
+        </div>
+
+        <form id="projectForm" class="stack-form">
+          <div class="field-row three-up">
+            <label>
+              Project title
+              <input id="projectTitle" name="title" type="text" placeholder="Solar System Model" required>
+            </label>
+            <label>
+              Student name
+              <input id="projectAuthor" name="author" type="text" placeholder="Jordan" required>
+            </label>
+            <label>
+              Topic
+              <input id="projectTopic" name="topic" type="text" placeholder="Science Fair" required>
+            </label>
+          </div>
+          <label>
+            Description
+            <textarea id="projectDescription" name="description" rows="4" placeholder="Tell classmates about your idea, how you built it, and what you learned." required></textarea>
+          </label>
+          <div class="field-row">
+            <label>
+              Resource link
+              <input id="projectLink" name="link" type="url" placeholder="https://example.com">
+            </label>
+            <label>
+              Collaboration need
+              <input id="projectNeed" name="need" type="text" placeholder="Feedback on design">
+            </label>
+          </div>
+          <button class="primary-button" type="submit">Share project</button>
+        </form>
+
+        <div id="projectList" class="project-grid" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+
+  <template id="homeworkItemTemplate">
+    <article class="task-card">
+      <div class="task-main">
+        <div>
+          <h4 class="task-title"></h4>
+          <p class="task-meta"></p>
+        </div>
+        <span class="priority-badge"></span>
+      </div>
+      <p class="task-notes"></p>
+      <div class="task-actions">
+        <button class="ghost-button toggle-complete" type="button"></button>
+        <button class="ghost-button delete-task" type="button">Delete</button>
+      </div>
+    </article>
+  </template>
+
+  <template id="projectCardTemplate">
+    <article class="project-card">
+      <div class="project-head">
+        <div>
+          <h4 class="project-title"></h4>
+          <p class="project-meta"></p>
+        </div>
+        <span class="project-topic"></span>
+      </div>
+      <p class="project-description"></p>
+      <div class="project-footer">
+        <a class="project-link" target="_blank" rel="noreferrer noopener">Open resource</a>
+        <p class="project-need"></p>
+      </div>
+    </article>
+  </template>
+
+  <template id="plannerCardTemplate">
+    <article class="task-card">
+      <div class="task-main">
+        <div>
+          <h4 class="task-title planner-day"></h4>
+          <p class="task-meta planner-time"></p>
+        </div>
+      </div>
+      <p class="task-notes planner-task"></p>
+      <div class="task-actions">
+        <button class="ghost-button delete-plan" type="button">Delete plan</button>
+      </div>
+    </article>
+  </template>
+
+  <template id="communityCardTemplate">
+    <article class="project-card">
+      <div class="project-head">
+        <div>
+          <h4 class="project-title community-project"></h4>
+          <p class="project-meta community-meta"></p>
+        </div>
+        <span class="project-topic community-category"></span>
+      </div>
+      <p class="project-description community-description"></p>
+      <div class="project-footer">
+        <a class="project-link community-link" target="_blank" rel="noreferrer noopener">Open resource</a>
+        <p class="project-need community-points"></p>
+      </div>
+    </article>
+  </template>
+
+  <template id="tableCardTemplate">
+    <article class="study-card table-card">
+      <div class="panel-heading">
+        <div>
+          <p class="mini-label table-label"></p>
+          <h4 class="table-title"></h4>
+        </div>
+        <span class="project-topic table-state"></span>
+      </div>
+      <p class="support-text table-copy"></p>
+      <div class="task-actions">
+        <button class="primary-button table-join-btn" type="button">Join table</button>
+      </div>
+      <div class="mini-feed table-messages"></div>
+      <form class="stack-form compact-form table-chat-form">
+        <label>
+          Send a message
+          <input class="table-chat-input" type="text" placeholder="Type to your table" required>
+        </label>
+        <button class="secondary-button" type="submit">Send to table</button>
+      </form>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
